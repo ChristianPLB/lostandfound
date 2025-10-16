@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ item.title }}</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f6fa;
+      margin: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .item-card {
+      background: #fff;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      padding: 20px 30px;
+      max-width: 500px;
+      width: 100%;
+    }
+
+    .item-card h2 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .item-card p {
+      font-size: 15px;
+      margin: 6px 0;
+    }
+
+    .item-card img {
+      display: block;
+      margin: 15px auto;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      max-width: 100%;
+    }
+
+    .item-links {
+      text-align: center;
+      margin-top: 15px;
+    }
+
+    .item-links a {
+      text-decoration: none;
+      color: #007bff;
+      margin: 0 10px;
+      font-weight: bold;
+    }
+
+    .item-links a:hover {
+      color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="item-card">
+    <h2>{{ item.title }}</h2>
+    <p><strong>Description:</strong> {{ item.description }}</p>
+    <p><strong>Category:</strong> {{ item.category }}</p>
+    <p><strong>Location:</strong> {{ item.location }}</p>
+    <p><strong>Contact:</strong> {{ item.contact_info }}</p>
+
+    {% if item.image %}
+      <img src="{{ item.image.url }}" alt="Item Image">
+    {% else %}
+      <p style="text-align:center; color:#888;">No image uploaded.</p>
+    {% endif %}
+
+    <div class="item-links">
+      <a href="{% url 'item_update' item.pk %}">Edit</a> |
+      <a href="{% url 'item_delete' item.pk %}">Delete</a> |
+      <a href="{% url 'item_list' %}">Back</a>
+    </div>
+  </div>
+</body>
+</html>

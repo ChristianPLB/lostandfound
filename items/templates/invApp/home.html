@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lost & Found</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background-color: #f3f4f6;
+      margin: 0;
+      padding: 40px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .top-bar {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .top-bar a {
+      background-color: #007bff;
+      color: white;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .top-bar a:hover {
+      background-color: #0056b3;
+    }
+
+    .item-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .item-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      overflow: hidden;
+      transition: transform 0.2s ease;
+      text-align: center;
+    }
+
+    .item-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .item-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .item-card a {
+      display: block;
+      padding: 15px;
+      color: #333;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .item-card a:hover {
+      color: #007bff;
+    }
+
+    .item-category {
+      color: #666;
+      font-size: 14px;
+      margin-top: -5px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Lost & Found</h1>
+
+  <div class="top-bar">
+    <a href="{% url 'item_create' %}">+ Report New Item</a>
+  </div>
+
+  <ul class="item-list">
+    {% for item in items %}
+      <li class="item-card">
+        {% if item.image %}
+          <img src="{{ item.image.url }}" alt="Item image">
+        {% else %}
+          <img src="https://via.placeholder.com/250x180?text=No+Image" alt="No image">
+        {% endif %}
+        <a href="{% url 'item_detail' item.pk %}">
+          {{ item.title }}
+        </a>
+        <p class="item-category">{{ item.category }}</p>
+      </li>
+    {% empty %}
+      <p style="text-align:center; color:#888;">No items reported yet.</p>
+    {% endfor %}
+  </ul>
+</body>
+</html>
